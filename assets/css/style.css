@@ -881,3 +881,28 @@
     transition: none;
   }
 }
+
+/* El pase y lo oculto no aparecen aunque su clase tenga display */
+[hidden] {
+  display: none !important;
+}
+
+/* ===== Acomodo (revisión 2026-12-24) ===== */
+/* Calendario: los dos botones a todo el ancho, uno debajo del otro */
+.botones {
+  justify-content: center;
+}
+.botones > .boton {
+  flex: 1 1 220px;
+  justify-content: center;
+  text-align: center;
+}
+/* Sedes: la columna de la hora mide lo mismo en todas, así el texto y "Cómo llegar" arrancan en la misma línea */
+.sede {
+  grid-template-columns: 6.4rem 1fr;
+}
+/* Confirmar a todo el ancho del formulario */
+.rsvp-form .boton {
+  justify-self: stretch;
+  justify-content: center;
+}
