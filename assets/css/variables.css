@@ -1,15 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&display=swap");
-/* Paleta "Antes de la medianoche": azul noche, hielo, plata y una luz de vela. Edita aquí colores y tipografías */
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@400;500&display=swap");
+/* "Programa de gala": una sola tinta azul cobalto sobre papel marfil, como un programa impreso en tipografía.
+   Edita aquí colores y tipografías */
 :root {
-  --noche: #0d1830;
-  --noche-2: #16264a;
-  --hielo: #d6e6f3;
-  --hielo-2: #eef4fa;
-  --plata: #c3ccd8;
-  --plata-oscura: #7d8ba1;
-  --vela: #e6c98d;
-  --tinta: #22314f;
-  --font-titulo: "Cormorant SC", serif;
-  --font-script: "Italianno", cursive;
-  --font-texto: "EB Garamond", serif;
+  --papel: #f3eee3;
+  --papel-2: #e9e2d2;
+  --tinta: #1d3a8f;
+  --tinta-suave: rgba(29, 58, 143, 0.62);
+  --linea: rgba(29, 58, 143, 0.28);
+  --plata: #aeb4c0;
+  --font-titulo: "Bodoni Moda", "Didot", serif;
+  --font-texto: "Bodoni Moda", "Didot", serif;
+  --font-dato: "Jost", "Helvetica Neue", sans-serif;
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1);
 }

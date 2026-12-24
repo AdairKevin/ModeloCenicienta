@@ -2,7 +2,8 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3eee3" />
     <title>{{pagina.titulo}}</title>
     <link rel="stylesheet" href="./assets/css/variables.css" />
     <link rel="stylesheet" href="./assets/css/layout.css" />
@@ -11,223 +12,204 @@
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
-  <body translate="no">
-    <!-- Todos los textos se editan en contenido.json; aquí solo van {{variables}} -->
+  <body translate="no" class="cerrado">
+    <!-- Modelo Cenicienta · "Programa de gala": la invitación es el programa impreso de una función.
+         Todos los textos se editan en contenido.json; aquí solo van {{variables}} -->
     <template id="plantilla">
-      <!-- Íconos dibujados para este modelo (se usan con <use href="#ico-...">) -->
       <svg class="sprite" aria-hidden="true">
-        <symbol id="ico-iglesia" viewBox="0 0 48 48"><path d="M24 4v8M20 8h8M14 22l10-10 10 10M16 20v22h16V20M10 42h28M21 42v-8a3 3 0 0 1 6 0v8M24 24v3" /></symbol>
-        <symbol id="ico-palacio" viewBox="0 0 48 48"><path d="M6 42h36M9 42V22h6v20M33 42V22h6v20M15 26h18v16M9 22l3-6 3 6M33 22l3-6 3 6M18 26V16h12v10M18 16l6-8 6 8M22 42v-7a2 2 0 0 1 4 0v7" /></symbol>
-        <symbol id="ico-vestido" viewBox="0 0 48 48"><path d="M19 6c0 4 2 7 5 7s5-3 5-7M19 6l-3 3 4 6-8 27h24l-8-27 4-6-3-3M18 26c4 2 8 2 12 0" /></symbol>
-        <symbol id="ico-sobre" viewBox="0 0 48 48"><path d="M6 14h36v22H6zM6 14l18 14 18-14M6 36l13-12M42 36 29 24" /></symbol>
-        <symbol id="ico-camara" viewBox="0 0 48 48"><path d="M8 16h8l3-4h10l3 4h8v22H8zM24 33a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" /></symbol>
-        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" fill="currentColor" stroke="none" /></symbol>
-        <symbol id="ico-filigrana" viewBox="0 0 120 20"><path d="M2 10h40M78 10h40M42 10c6-8 12-8 18 0 6 8 12 8 18 0M60 10c-4-6-10-6-12 0M60 10c4 6 10 6 12 0" /><circle cx="60" cy="10" r="2" /></symbol>
+        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" /></symbol>
+        <symbol id="ico-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
       </svg>
 
-      <!-- Destellos plateados que caen (los crea main.js) -->
-      <div class="destellos" id="destellos" aria-hidden="true"></div>
-
-      <!-- 1. APERTURA: el reloj del palacio marca la medianoche al tocarlo -->
-      <div class="apertura" id="apertura">
-        <p class="apertura-frase">{{sobre.frase}}</p>
-        <button class="reloj" id="abrirReloj" aria-label="{{sobre.botonAria}}">
-          <svg viewBox="0 0 300 300" aria-hidden="true">
-            <circle class="reloj-aro" cx="150" cy="150" r="146" />
-            <circle class="reloj-cara" cx="150" cy="150" r="140" />
-            <path class="reloj-marcas" d="M150.0 22.0L150.0 12.0 M164.0 16.7L164.4 12.8 M177.9 18.9L178.7 15.0 M191.4 22.6L192.6 18.8 M204.5 27.6L206.1 23.9 M214.0 39.1L219.0 30.5 M228.8 41.6L231.1 38.4 M239.7 50.4L242.3 47.4 M249.6 60.3L252.6 57.7 M258.4 71.2L261.6 68.9 M260.9 86.0L269.5 81.0 M272.4 95.5L276.1 93.9 M277.4 108.6L281.2 107.4 M281.1 122.1L285.0 121.3 M283.3 136.0L287.2 135.6 M278.0 150.0L288.0 150.0 M283.3 164.0L287.2 164.4 M281.1 177.9L285.0 178.7 M277.4 191.4L281.2 192.6 M272.4 204.5L276.1 206.1 M260.9 214.0L269.5 219.0 M258.4 228.8L261.6 231.1 M249.6 239.7L252.6 242.3 M239.7 249.6L242.3 252.6 M228.8 258.4L231.1 261.6 M214.0 260.9L219.0 269.5 M204.5 272.4L206.1 276.1 M191.4 277.4L192.6 281.2 M177.9 281.1L178.7 285.0 M164.0 283.3L164.4 287.2 M150.0 278.0L150.0 288.0 M136.0 283.3L135.6 287.2 M122.1 281.1L121.3 285.0 M108.6 277.4L107.4 281.2 M95.5 272.4L93.9 276.1 M86.0 260.9L81.0 269.5 M71.2 258.4L68.9 261.6 M60.3 249.6L57.7 252.6 M50.4 239.7L47.4 242.3 M41.6 228.8L38.4 231.1 M39.1 214.0L30.5 219.0 M27.6 204.5L23.9 206.1 M22.6 191.4L18.8 192.6 M18.9 177.9L15.0 178.7 M16.7 164.0L12.8 164.4 M22.0 150.0L12.0 150.0 M16.7 136.0L12.8 135.6 M18.9 122.1L15.0 121.3 M22.6 108.6L18.8 107.4 M27.6 95.5L23.9 93.9 M39.1 86.0L30.5 81.0 M41.6 71.2L38.4 68.9 M50.4 60.3L47.4 57.7 M60.3 50.4L57.7 47.4 M71.2 41.6L68.9 38.4 M86.0 39.1L81.0 30.5 M95.5 27.6L93.9 23.9 M108.6 22.6L107.4 18.8 M122.1 18.9L121.3 15.0 M136.0 16.7L135.6 12.8" />
-            <g class="reloj-numeros"><text x="150" y="44">XII</text><text x="206" y="59">I</text><text x="247" y="100">II</text><text x="262" y="156">III</text><text x="247" y="212">IV</text><text x="206" y="253">V</text><text x="150" y="268">VI</text><text x="94" y="253">VII</text><text x="53" y="212">VIII</text><text x="38" y="156">IX</text><text x="53" y="100">X</text><text x="94" y="59">XI</text></g>
-            <path class="reloj-filigrana" d="M150 92c-14 0-22 10-22 20M150 92c14 0 22 10 22 20M150 208c-14 0-22-10-22-20M150 208c14 0 22-10 22-20M120 150c0-10 8-16 14-16M180 150c0-10-8-16-14-16M120 150c0 10 8 16 14 16M180 150c0 10-8 16-14 16" />
-            <text class="reloj-sello" x="150" y="190">{{sobre.sello}}</text>
-            <g class="aguja aguja-hora"><path d="M150 150 L146 120 L150 86 L154 120 Z" /><circle cx="150" cy="96" r="4" /></g>
-            <g class="aguja aguja-minuto"><path d="M150 150 L147.5 110 L150 40 L152.5 110 Z" /><circle cx="150" cy="58" r="3" /></g>
-            <circle class="reloj-eje" cx="150" cy="150" r="6" />
-          </svg>
-          <span class="campanada" aria-hidden="true"></span>
-          <span class="campanada" aria-hidden="true"></span>
-          <span class="campanada" aria-hidden="true"></span>
+      <!-- 1. APERTURA: el estuche de la invitación. Al tocarlo se desata el listón y se levanta la tapa -->
+      <div class="estuche" id="estuche">
+        <button class="estuche-tapa" id="abrir" aria-label="{{estuche.botonAria}}">
+          <span class="estuche-marco">
+            <span class="estuche-marca">{{estuche.marca}}</span>
+            <span class="estuche-monograma" aria-hidden="true">XV</span>
+            <span class="estuche-nombre">{{estuche.nombre}}</span>
+            <span class="estuche-temporada">{{estuche.temporada}}</span>
+          </span>
+          <span class="liston liston-v" aria-hidden="true"></span>
+          <span class="liston liston-h" aria-hidden="true"></span>
+          <svg class="lazo" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C44 22 18 14 10 26s10 30 50 14zM60 40c16-18 42-26 50-14S100 56 60 40z" /><path d="M56 44 40 76l8-2 4 6 8-30M64 44l16 32-8-2-4 6-8-30" /><ellipse cx="60" cy="40" rx="8" ry="7" /></svg>
         </button>
-        <p class="apertura-instruccion">{{sobre.instruccion}}</p>
+        <p class="estuche-instruccion">{{estuche.instruccion}}</p>
       </div>
 
-      <main class="content hidden" id="invitationContent">
-        <!-- 2. PORTADA: foto completa con la noche encima -->
-        <section class="portada">
-          <img class="portada-foto" src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="1080" height="1500" />
-          <div class="portada-texto">
+      <main class="programa" id="invitationContent">
+        <!-- 2. PORTADA: la portada del programa, con la foto impresa a una tinta -->
+        <header class="portada">
+          <p class="portada-casa">{{portada.casa}}</p>
+          <figure class="portada-foto duo">
+            <img src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="1080" height="1500" fetchpriority="high" />
+          </figure>
+          <div class="portada-titulo">
             <p class="portada-evento">{{portada.evento}}</p>
             <h1>{{portada.nombre}}</h1>
-            <svg class="filigrana" aria-hidden="true"><use href="#ico-filigrana" /></svg>
-            <p class="portada-frase">{{portada.frase}}</p>
+            <p class="portada-pie"><span>{{portada.funcion}}</span><span>{{portada.fecha}}</span></p>
           </div>
-        </section>
+        </header>
 
-        <!-- 3. MÚSICA: el vals del baile -->
+        <!-- 3. OBERTURA: la música, escrita como una línea del programa -->
         {{#musica}}
-        <section class="musica revelar" id="seccionMusica">
-          <p class="musica-antetitulo">{{musica.antetitulo}}</p>
-          <div class="pentagrama" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <button class="musica-boton" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
-            <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
-          </button>
-          <p class="musica-cancion">{{musica.cancion}}</p>
-          <p class="musica-artista">{{musica.artista}}</p>
-          <div class="progreso"><div class="progreso-barra" id="progressBar"></div></div>
+        <section class="obertura bloque" id="seccionMusica">
+          <p class="etiqueta">{{musica.etiqueta}}</p>
+          <div class="obertura-linea">
+            <button class="sello-play" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+              <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+            </button>
+            <p class="obertura-texto"><em>{{musica.cancion}}</em><span>{{musica.artista}}</span></p>
+          </div>
+          <div class="obertura-progreso" aria-hidden="true"><span id="progressBar"></span></div>
+          <p class="obertura-nota">{{musica.nota}}</p>
           <audio id="music" loop preload="none" src="{{musica.archivo}}"></audio>
         </section>
         {{/musica}}
 
-        <!-- 4. DEDICATORIA -->
+        <!-- 4. NOTA DE LOS PAPÁS: con letra capital -->
         {{#dedicatoria}}
-        <section class="dedicatoria revelar">
-          <p>{{dedicatoria.texto}}</p>
-          <small>{{dedicatoria.firma}}</small>
+        <section class="nota bloque">
+          <p class="etiqueta">{{dedicatoria.etiqueta}}</p>
+          <p class="nota-texto">{{dedicatoria.texto}}</p>
+          <p class="nota-firma">{{dedicatoria.firma}}</p>
         </section>
         {{/dedicatoria}}
 
-        <!-- 5. PROCLAMA DEL BAILE REAL: tarjeta con borde de plata -->
+        <!-- 5. REPARTO: la invitación formal como la lista de un elenco, con puntos guía -->
         {{#invitacion}}
-        <section class="proclama-seccion revelar">
-          <div class="proclama">
-            <span class="esquina esquina-1" aria-hidden="true"></span><span class="esquina esquina-2" aria-hidden="true"></span>
-            <span class="esquina esquina-3" aria-hidden="true"></span><span class="esquina esquina-4" aria-hidden="true"></span>
-            <p class="proclama-intro">{{invitacion.intro}}</p>
-            <h2>{{invitacion.titulo}}</h2>
-            <p class="proclama-texto">{{invitacion.texto}}</p>
-            <p class="proclama-nombre">{{invitacion.nombreCompleto}}</p>
+        <section class="reparto bloque">
+          <p class="etiqueta">{{invitacion.etiqueta}}</p>
+          <p class="reparto-intro">{{invitacion.intro}}</p>
+          <ul class="reparto-lista">
+            <li class="protagonista"><span class="reparto-papel">{{invitacion.papel}}</span><span class="reparto-nombre">{{invitacion.protagonista}}</span></li>
             {{#invitacion.familia}}
-            <div class="proclama-familia">
-              <p class="proclama-subtitulo">{{titulo}}</p>
-              {{#nombres}}<p>{{.}}</p>{{/nombres}}
-            </div>
+            <li><span class="reparto-papel">{{papel}}</span><span class="reparto-nombre">{{nombres}}</span></li>
             {{/invitacion.familia}}
-            <div class="proclama-fecha">
-              <span>{{invitacion.fecha.dia}}</span>
-              <strong>{{invitacion.fecha.fecha}}</strong>
-              <span>{{invitacion.fecha.hora}}</span>
-            </div>
+          </ul>
+          <div class="reparto-funcion">
+            <p>{{invitacion.funcion}}</p>
+            <p class="reparto-fecha">{{invitacion.fecha}}</p>
+            <p>{{invitacion.hora}}</p>
           </div>
         </section>
         {{/invitacion}}
 
-        <!-- 6. CUENTA REGRESIVA: cuatro esferas de reloj -->
+        <!-- 6. ENTREACTO: cuenta regresiva -->
         {{#cuentaRegresiva}}
-        <section class="cuenta revelar">
+        <section class="entreacto bloque">
+          <p class="etiqueta">{{cuentaRegresiva.etiqueta}}</p>
           <h2>{{cuentaRegresiva.titulo}}</h2>
-          <p class="cuenta-sub">{{cuentaRegresiva.subtitulo}}</p>
-          <ul class="cuenta-esferas">
-            <li><span class="time_number" id="dias">0</span><span class="time_txt">{{cuentaRegresiva.dias}}</span></li>
-            <li><span class="time_number" id="horas">0</span><span class="time_txt">{{cuentaRegresiva.horas}}</span></li>
-            <li><span class="time_number" id="minutos">0</span><span class="time_txt">{{cuentaRegresiva.minutos}}</span></li>
-            <li><span class="time_number" id="segundos">0</span><span class="time_txt">{{cuentaRegresiva.segundos}}</span></li>
-          </ul>
+          <dl class="contador">
+            <div><dt>{{cuentaRegresiva.dias}}</dt><dd class="time_number" id="dias">0</dd></div>
+            <div><dt>{{cuentaRegresiva.horas}}</dt><dd class="time_number" id="horas">0</dd></div>
+            <div><dt>{{cuentaRegresiva.minutos}}</dt><dd class="time_number" id="minutos">0</dd></div>
+            <div><dt>{{cuentaRegresiva.segundos}}</dt><dd class="time_number" id="segundos">0</dd></div>
+          </dl>
         </section>
         {{/cuentaRegresiva}}
 
-        <!-- 7. CALENDARIO -->
+        <!-- 7. TEMPORADA: calendario con el día encerrado a pluma -->
         {{#calendario}}
-        <section class="calendario-seccion revelar">
+        <section class="temporada bloque">
+          <p class="etiqueta">{{calendario.etiqueta}}</p>
           <h2>{{calendario.titulo}}</h2>
           <div class="calendario" id="calendario"></div>
           <div class="botones">
             <a class="boton" id="btnGoogleCal" href="#" target="_blank" rel="noopener">{{calendario.botonGoogle}}</a>
-            <button class="boton boton-claro" id="btnIcs" type="button">{{calendario.botonIcs}}</button>
+            <button class="boton boton-linea" id="btnIcs" type="button">{{calendario.botonIcs}}</button>
           </div>
         </section>
         {{/calendario}}
 
-        <!-- 8. UBICACIONES: la ruta del carruaje, una parada por lugar -->
+        <!-- 8. SEDES: ubicaciones por acto -->
         {{#ubicaciones}}
-        <section class="ruta revelar">
-          <h2>{{ubicaciones.titulo}}</h2>
-          <ol class="paradas">
-            {{#ubicaciones.lugares}}
-            <li class="parada">
-              <svg class="parada-icono" aria-hidden="true"><use href="#ico-{{icono}}" /></svg>
-              <h3>{{titulo}}</h3>
-              <p class="parada-hora">{{hora}}</p>
-              <p>{{lugar}}</p>
-              <a class="boton" href="{{mapa}}" target="_blank" rel="noopener">{{boton}}</a>
-            </li>
-            {{/ubicaciones.lugares}}
-          </ol>
+        <section class="sedes bloque">
+          <p class="etiqueta">{{ubicaciones.etiqueta}}</p>
+          {{#ubicaciones.lugares}}
+          <article class="sede">
+            <p class="sede-acto">{{acto}}</p>
+            <p class="sede-hora">{{hora}}</p>
+            <h3>{{titulo}}</h3>
+            <p class="sede-lugar">{{lugar}}<br />{{direccion}}</p>
+            <a class="enlace" href="{{mapa}}" target="_blank" rel="noopener">{{boton}}<svg aria-hidden="true"><use href="#ico-flecha" /></svg></a>
+          </article>
+          {{/ubicaciones.lugares}}
         </section>
         {{/ubicaciones}}
 
-        <!-- 9. CRONOGRAMA: carnet de baile -->
+        <!-- 9. ORDEN DE LA FUNCIÓN: cronograma con números romanos -->
         {{#cronograma}}
-        <section class="carnet-seccion revelar">
-          <div class="carnet">
-            <span class="carnet-liston" aria-hidden="true"></span>
-            <h2>{{cronograma.titulo}}</h2>
-            <ul>
-              {{#cronograma.actividades}}
-              <li><span class="carnet-hora">{{hora}}</span><span class="carnet-puntos" aria-hidden="true"></span><span>{{actividad}}</span></li>
-              {{/cronograma.actividades}}
-            </ul>
-          </div>
+        <section class="orden bloque">
+          <p class="etiqueta">{{cronograma.etiqueta}}</p>
+          <ol class="orden-lista">
+            {{#cronograma.actividades}}
+            <li><span class="orden-actividad">{{actividad}}</span><span class="guia" aria-hidden="true"></span><span class="orden-hora">{{hora}}</span></li>
+            {{/cronograma.actividades}}
+          </ol>
         </section>
         {{/cronograma}}
 
-        <!-- 10. GALERÍA: las fotos se funden una tras otra en un marco de arco -->
+        <!-- 10. ENSAYO FOTOGRÁFICO: fotos a una tinta que se ven a color al tocarlas -->
         {{#galeria}}
-        <section class="galeria revelar">
-          <div class="galeria-marco" id="galeria">
-            {{#galeria.fotos}}<img src="{{foto}}" alt="{{alt}}" width="1000" height="1250" />{{/galeria.fotos}}
+        <section class="ensayo bloque">
+          <p class="etiqueta">{{galeria.etiqueta}}</p>
+          <p class="ensayo-pista">{{galeria.pista}}</p>
+          <div class="ensayo-tira" id="galeria">
+            {{#galeria.fotos}}
+            <button class="ensayo-foto duo" type="button" aria-pressed="false">
+              <img src="{{foto}}" alt="{{alt}}" width="1000" height="1250" loading="lazy" />
+              <img class="a-color" src="{{foto}}" alt="" width="1000" height="1250" loading="lazy" />
+              <span class="ensayo-num">{{@numero}}</span>
+            </button>
+            {{/galeria.fotos}}
           </div>
         </section>
         {{/galeria}}
 
-        <!-- 11. VESTIMENTA Y REGALOS -->
-        <section class="detalles revelar">
-          {{#vestimenta}}
-          <div class="detalle">
-            <svg class="detalle-icono" aria-hidden="true"><use href="#ico-vestido" /></svg>
-            <h2>{{vestimenta.titulo}}</h2>
-            <p>{{vestimenta.texto}}</p>
-          </div>
-          {{/vestimenta}}
-          {{#regalos}}
-          <div class="detalle">
-            <svg class="detalle-icono" aria-hidden="true"><use href="#ico-sobre" /></svg>
-            <h2>{{regalos.titulo}}</h2>
-            <p>{{regalos.texto}}</p>
-          </div>
-          {{/regalos}}
+        <!-- 11. NOTAS PARA EL PÚBLICO: vestimenta y regalos como notas al pie -->
+        {{#notas}}
+        <section class="notas bloque">
+          <p class="etiqueta">{{notas.etiqueta}}</p>
+          <ol class="notas-lista">
+            {{#notas.vestimenta}}<li><h3>{{notas.vestimenta.titulo}}</h3><p>{{notas.vestimenta.texto}}</p></li>{{/notas.vestimenta}}
+            {{#notas.regalos}}<li><h3>{{notas.regalos.titulo}}</h3><p>{{notas.regalos.texto}}</p></li>{{/notas.regalos}}
+          </ol>
         </section>
+        {{/notas}}
 
-        <!-- 12. INSTAGRAM -->
+        <!-- 12. INSTAGRAM: el aviso de teatro, al revés -->
         {{#instagram}}
-        <section class="instagram revelar">
-          <svg class="detalle-icono" aria-hidden="true"><use href="#ico-camara" /></svg>
-          <h2>{{instagram.titulo}}</h2>
+        <section class="aviso bloque">
+          <p class="aviso-letrero">{{instagram.aviso}}</p>
           <p>{{instagram.texto}}</p>
-          <p class="instagram-usuario">{{instagram.usuario}} · {{instagram.hashtag}}</p>
-          <a class="boton" href="{{instagram.link}}" target="_blank" rel="noopener">{{instagram.boton}}</a>
+          <p class="aviso-hashtag">{{instagram.hashtag}}</p>
+          <a class="enlace" href="{{instagram.link}}" target="_blank" rel="noopener">{{instagram.boton}}<svg aria-hidden="true"><use href="#ico-flecha" /></svg></a>
         </section>
         {{/instagram}}
 
-        <!-- PASE (boletos digitales): solo aparece cuando el link trae ?id=CODIGO -->
+        <!-- PASE (boletos digitales): la butaca reservada; solo aparece cuando el link trae ?id=CODIGO -->
         {{#boletos}}
-        <div class="pase" data-boleto="{{boletos.evento}}" hidden>
-          <p class="pase-titulo">{{boletos.titulo}}</p>
-          <p class="pase-reservado">{{boletos.reservado}}</p>
-          <p class="pase-nombre" data-boleto-nombre></p>
-          <p class="pase-lugares" data-boleto-lugares></p>
+        <div class="butaca" data-boleto="{{boletos.evento}}" hidden>
+          <p class="butaca-titulo">{{boletos.titulo}}</p>
+          <p class="butaca-reservado">{{boletos.reservado}}</p>
+          <p class="butaca-nombre" data-boleto-nombre></p>
+          <p class="butaca-lugares" data-boleto-lugares></p>
+          <span class="butaca-monograma" aria-hidden="true">XV</span>
         </div>
         {{/boletos}}
 
-        <!-- 13. CONFIRMACIÓN por WhatsApp (el número va en confirmacion.whatsapp) -->
+        <!-- 13. TAQUILLA: confirmación por WhatsApp (el número va en confirmacion.whatsapp) -->
         {{#confirmacion}}
-        <section class="confirmar revelar" data-confirma-whatsapp>
-          <p class="confirmar-frase">{{confirmacion.frase}}</p>
+        <section class="taquilla bloque" data-confirma-whatsapp>
+          <p class="etiqueta">{{confirmacion.etiqueta}}</p>
           <h2>{{confirmacion.destacado}}</h2>
+          <p class="taquilla-texto">{{confirmacion.texto}}</p>
           <form class="rsvp-form">
-            <p class="rsvp-titulo">{{confirmacion.titulo}}</p>
             <label>{{confirmacion.campoNombre}}<input name="nombre" type="text" autocomplete="name" required /></label>
             <label>{{confirmacion.campoAsistentes}}<input name="personas" type="number" min="1" value="1" inputmode="numeric" required /></label>
-            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="3"></textarea></label>
+            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="2"></textarea></label>
             <button type="submit" class="boton">{{confirmacion.boton}}</button>
           </form>
         </section>
@@ -250,7 +232,6 @@
         {{/footer}}
       </main>
 
-      <!-- Botón flotante de música -->
       {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
 
       <script src="./assets/js/main.js"></script>

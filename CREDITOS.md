@@ -1,7 +1,8 @@
 # Créditos
 
 Modelo **Cenicienta** (el cuento clásico de dominio público). Sin personajes, logos, canciones ni diseños de Disney.
-Idea visual propia: "Antes de la medianoche" (reloj de palacio, carnet de baile y ruta del carruaje).
+Idea visual propia (rediseño del 2026-12-23): "Programa de gala". La invitación es el programa impreso de una función, a una sola tinta azul cobalto sobre papel marfil, y se abre desatando el listón de un estuche.
+Referencias de inspiración (sin copiar diseños ni imágenes): programas de ballet y teatro de mediados del siglo XX del V&A (https://collections.vam.ac.uk/item/O1164656), los programas tipográficos de Philippe Apeloig para el Théâtre du Châtelet (https://www.moma.org/collection/works/106787) y la colección "Letterpress" de Dribbble (https://dribbble.com/alxndrustinov/collections/13455-Letterpress).
 
 ## Fotos (solo de muestra; en cada pedido van las de la clienta)
 Unsplash, licencia https://unsplash.com/license (uso comercial libre, sin atribución obligatoria). Misma sesión de fotos:
@@ -16,7 +17,7 @@ Unsplash, licencia https://unsplash.com/license (uso comercial libre, sin atribu
   Fuente: https://commons.wikimedia.org/wiki/File:Strauss,_An_der_sch%C3%B6nen_blauen_Donau.ogg
 
 ## Arte
-- Reloj, íconos y filigranas: SVG originales de Mirai dentro de `index.html`.
+- Lazo, flechas e ícono de nota: SVG originales de Mirai dentro de `index.html`. El duotono de las fotos se hace con CSS.
 
 ## Tipografías (Google Fonts, licencia OFL)
-Cormorant SC, EB Garamond e Italianno.
+Bodoni Moda y Jost.

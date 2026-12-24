@@ -6,65 +6,170 @@
   margin: 0;
   padding: 0;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 body {
   font-family: var(--font-texto);
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.55;
   color: var(--tinta);
-  background: var(--noche);
+  background: var(--papel);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.cerrado {
+  overflow: hidden;
 }
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-.hidden {
-  display: none;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .sprite {
   display: none;
 }
-.content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  background: var(--hielo-2);
-  overflow: hidden;
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
 }
-section {
-  padding: 64px 24px;
-  text-align: center;
+
+/* El programa: una columna de papel con márgenes de imprenta */
+.programa {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--papel);
+  /* grano de papel muy leve, sin imágenes */
+  background-image: radial-gradient(rgba(29, 58, 143, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+.bloque {
+  padding: 56px 28px;
+  border-top: 1px solid var(--linea);
+}
+
+/* Rótulo de cada parte del programa: versalitas espaciadas con un filete */
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-family: var(--font-dato);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.etiqueta::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: left;
 }
 h1,
 h2,
 h3 {
-  font-weight: 400;
-  line-height: 1.1;
-}
-section > h2 {
-  margin-bottom: 18px;
   font-family: var(--font-titulo);
-  font-size: 2.2rem;
-  letter-spacing: 0.06em;
-  color: var(--noche-2);
+  font-weight: 400;
+  line-height: 1.05;
 }
-/* Al bajar, cada sección sube y aparece (main.js agrega .visible) */
-.revelar {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 1s ease, transform 1s ease;
+h2 {
+  font-size: 2.1rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
 }
-.revelar.visible {
-  opacity: 1;
-  transform: none;
+
+/* Botones de tinta: rectángulos de imprenta, no píldoras */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--font-dato);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-salida), background-color 0.2s ease, color 0.2s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  .revelar {
-    opacity: 1;
-    transform: none;
-    transition: none;
+.boton-linea {
+  background: transparent;
+  color: var(--tinta);
+}
+.boton:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    background: transparent;
+    color: var(--tinta);
   }
+  .boton-linea:hover {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* Enlace con flecha (mapas, Instagram) */
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-dato);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.enlace svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s var(--ease-salida);
+}
+.enlace:active svg {
+  transform: translateX(4px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .enlace:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* Puntos guía entre nombre y dato, como en un programa */
+.guia {
+  flex: 1;
+  min-width: 18px;
+  margin: 0 8px;
+  border-bottom: 1px dotted var(--tinta-suave);
+  transform: translateY(-0.3em);
 }

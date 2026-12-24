@@ -1,14 +1,26 @@
-/* Tablets y escritorio: la invitación queda como columna centrada sobre la noche */
+/* Tablets y escritorio: el programa queda como una hoja centrada sobre el terciopelo azul */
 @media (min-width: 768px) {
   body {
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(214, 230, 243, 0.12), transparent 60%),
-      var(--noche);
+    background: radial-gradient(ellipse at 50% 0, #24449c, #142a6b 70%) fixed;
   }
-  .content {
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+  .programa {
+    margin: 48px auto;
+    box-shadow: 0 30px 80px rgba(4, 12, 40, 0.5);
   }
-  .reloj {
-    width: 340px;
+  .bloque {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .ensayo .etiqueta,
+  .ensayo-pista {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+  .ensayo-tira {
+    padding: 0 40px 6px;
+    scroll-padding: 0 40px;
+  }
+  .ensayo-foto {
+    flex-basis: 60%;
   }
 }
