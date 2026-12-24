@@ -1,27 +1,30 @@
-/* ===== POLVO DE HADA ===== */
-.polvo-hada {
+/* ===== DESTELLOS PLATEADOS ===== */
+.destellos {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 50;
   pointer-events: none;
   overflow: hidden;
 }
-.chispa {
+.destello {
   position: absolute;
   top: -10px;
-  color: var(--color-accent);
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-  animation: caer linear forwards;
+  width: var(--t, 3px);
+  height: var(--t, 3px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(214, 230, 243, 0.9);
+  animation: caer var(--d, 8s) linear forwards;
 }
 @keyframes caer {
   to {
-    transform: translate(var(--dx, 20px), 105vh) rotate(180deg);
+    transform: translate(var(--dx, 0), 105vh);
     opacity: 0;
   }
 }
 
-/* ===== SOBRE ===== */
-.envelope-screen {
+/* ===== 1. APERTURA: EL RELOJ ===== */
+.apertura {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -29,543 +32,791 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 26px;
+  padding: 24px;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.9), transparent 60%),
-    linear-gradient(180deg, var(--color-secondary), var(--color-bg));
-  transition: opacity 1s, transform 1s;
+    radial-gradient(ellipse at 50% 38%, rgba(214, 230, 243, 0.16), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, #233a6b, transparent 60%),
+    var(--noche);
+  color: var(--hielo);
+  text-align: center;
+  transition: opacity 1.2s ease 0.2s, visibility 0s 1.4s;
 }
-.envelope-screen.fade-out {
+.apertura.fuera {
   opacity: 0;
-  transform: scale(1.15);
+  visibility: hidden;
   pointer-events: none;
 }
-.envelope-kicker {
+.apertura-frase {
   font-family: var(--font-script);
-  font-size: 2.4rem;
-  color: var(--color-primary);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--hielo);
 }
-.envelope {
-  position: relative;
-  width: 300px;
-  height: 200px;
-  background: linear-gradient(135deg, #ffffff, var(--color-plata));
-  border: 1px solid var(--color-accent);
-  border-radius: 6px;
-  box-shadow: var(--sombra);
-  perspective: 800px;
-}
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60%;
-  background: linear-gradient(180deg, var(--color-secondary), #b9d3ec);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 0.9s ease;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
-}
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-}
-.wax-seal {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 72px;
-  height: 72px;
-  border: 3px double rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e9d499, var(--color-accent) 60%, #a8873f);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 1.3rem;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  animation: latido 2s ease-in-out infinite;
-}
-.envelope.open .wax-seal {
-  animation: none;
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.4s;
-}
-@keyframes latido {
-  50% {
-    box-shadow: 0 0 0 12px rgba(212, 180, 106, 0.25), 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
-}
-.envelope-tooltip {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 14px;
-  border-radius: 20px;
-  background: var(--color-primary);
-  color: #fff;
-  font-family: var(--font-title);
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  animation: flotar 1.6s ease-in-out infinite;
-}
-.envelope.open .envelope-tooltip {
-  display: none;
-}
-@keyframes flotar {
-  50% {
-    transform: translate(-50%, -6px);
-  }
-}
-.envelope-hint {
-  font-size: 0.95rem;
-  color: var(--color-primary);
-}
-
-/* ===== HOME ===== */
-.section-home {
-  position: relative;
-  padding: 0;
-}
-.home-img {
-  width: 100%;
-  height: auto;
-}
-.home-title {
-  padding: 28px 20px 8px;
-}
-.home-evento {
-  font-family: var(--font-title);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  color: var(--color-accent);
-}
-.home-title h1 {
-  font-size: 4rem;
-}
-.home-frase {
-  font-style: italic;
-}
-
-/* ===== MÚSICA ===== */
-.music-card {
-  position: relative;
-  background: var(--color-card);
-  border: 1px solid var(--color-plata);
-  border-radius: 20px;
-  padding: 28px 20px 24px;
-  box-shadow: var(--sombra);
-}
-.music-icon {
-  font-size: 1.6rem;
-  color: var(--color-accent);
-}
-.song-title {
-  font-family: var(--font-title);
+.apertura-instruccion {
+  font-family: var(--font-titulo);
   font-size: 1rem;
+  letter-spacing: 0.25em;
+  color: var(--plata);
+  animation: respirar 2.4s ease-in-out infinite;
 }
-.artist-name {
-  font-size: 0.9rem;
+.reloj {
+  position: relative;
+  width: min(78vw, 320px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.3, 1), opacity 1s ease 0.3s;
+}
+.reloj:focus-visible {
+  outline: 2px solid var(--vela);
+  outline-offset: 8px;
+}
+.reloj svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 28px rgba(214, 230, 243, 0.22));
+}
+.reloj-aro {
+  fill: none;
+  stroke: var(--plata);
+  stroke-width: 3;
+}
+.reloj-cara {
+  fill: #f4f7fb;
+  stroke: var(--plata-oscura);
+  stroke-width: 1;
+}
+.reloj-marcas {
+  stroke: var(--noche-2);
+  stroke-width: 1.6;
+}
+.reloj-numeros text {
+  font-family: var(--font-titulo);
+  font-size: 19px;
+  font-weight: 600;
+  fill: var(--noche-2);
+  text-anchor: middle;
+}
+.reloj-filigrana {
+  fill: none;
+  stroke: var(--plata-oscura);
+  stroke-width: 1;
   opacity: 0.7;
 }
-.play-button {
-  margin: 14px auto;
-  width: 52px;
-  height: 52px;
-  border: none;
+.reloj-sello {
+  font-family: var(--font-script);
+  font-size: 34px;
+  fill: var(--plata-oscura);
+  text-anchor: middle;
+}
+.aguja {
+  fill: var(--noche);
+  transform-origin: 150px 150px;
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.aguja-hora {
+  transform: rotate(-28deg);
+}
+.aguja-minuto {
+  transform: rotate(-12deg);
+}
+.reloj-eje {
+  fill: var(--vela);
+  stroke: var(--noche);
+  stroke-width: 2;
+}
+/* Al tocar: las agujas llegan a las doce, suenan tres campanadas y el reloj se acerca */
+.medianoche .aguja {
+  transform: rotate(0deg);
+}
+.campanada {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--hielo);
   border-radius: 50%;
-  background: var(--color-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+.medianoche .campanada {
+  animation: campanada 1.1s ease-out forwards;
+}
+.medianoche .campanada:nth-of-type(1) {
+  animation-delay: 1.5s;
+}
+.medianoche .campanada:nth-of-type(2) {
+  animation-delay: 1.9s;
+}
+.medianoche .campanada:nth-of-type(3) {
+  animation-delay: 2.3s;
+}
+.reloj.cruzar {
+  transform: scale(5);
+  opacity: 0;
+}
+@keyframes campanada {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes respirar {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ===== 2. PORTADA ===== */
+.portada {
+  position: relative;
+  padding: 0;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--noche);
+}
+.portada-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 24, 48, 0.95) 8%, rgba(13, 24, 48, 0.35) 45%, rgba(13, 24, 48, 0.1) 70%);
+}
+.portada-texto {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 24px 56px;
+  color: var(--hielo);
+}
+.portada-evento {
+  font-family: var(--font-titulo);
+  font-size: 1.1rem;
+  letter-spacing: 0.4em;
+  color: var(--plata);
+}
+.portada h1 {
+  font-family: var(--font-script);
+  font-size: clamp(4.2rem, 21vw, 5.6rem);
   color: #fff;
-  font-size: 1.2rem;
+  text-shadow: 0 2px 18px rgba(13, 24, 48, 0.6);
+}
+.filigrana {
+  display: block;
+  width: 150px;
+  height: 26px;
+  margin: 4px auto 10px;
+  fill: none;
+  stroke: var(--plata);
+  stroke-width: 1.2;
+}
+.filigrana circle {
+  fill: var(--plata);
+}
+.portada-frase {
+  font-style: italic;
+  color: var(--hielo);
+}
+
+/* ===== 3. MÚSICA ===== */
+.musica {
+  background: var(--noche);
+  color: var(--hielo);
+}
+.musica-antetitulo {
+  font-family: var(--font-titulo);
+  letter-spacing: 0.3em;
+  color: var(--plata);
+}
+.pentagrama {
+  display: grid;
+  gap: 7px;
+  max-width: 260px;
+  margin: 18px auto -30px;
+}
+.pentagrama span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(195, 204, 216, 0.55), transparent);
+}
+.musica-boton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  border: 1px solid var(--plata);
+  border-radius: 50%;
+  background: var(--noche-2);
+  color: var(--hielo);
   cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(195, 204, 216, 0.08);
+  transition: box-shadow 0.4s;
 }
-.progress-container {
-  height: 4px;
-  background: var(--color-plata);
-  border-radius: 4px;
-  overflow: hidden;
+.musica-boton svg {
+  width: 28px;
+  fill: currentColor;
 }
-.progress {
+.musica-boton .icono-pausa,
+.sonando .musica-boton .icono-play {
+  display: none;
+}
+.sonando .musica-boton .icono-pausa {
+  display: block;
+}
+.sonando .musica-boton {
+  box-shadow: 0 0 0 6px rgba(195, 204, 216, 0.08), 0 0 26px rgba(214, 230, 243, 0.35);
+}
+.musica-cancion {
+  margin-top: 18px;
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  line-height: 1.1;
+  color: #fff;
+}
+.musica-artista {
+  font-size: 0.95rem;
+  color: var(--plata);
+}
+.progreso {
+  max-width: 240px;
+  height: 2px;
+  margin: 16px auto 0;
+  background: rgba(195, 204, 216, 0.25);
+}
+.progreso-barra {
   width: 0;
   height: 100%;
-  background: var(--color-accent);
+  background: var(--vela);
 }
-.music-float {
+.musica-flotante {
   position: fixed;
   right: 16px;
-  bottom: 16px;
-  z-index: 50;
-  width: 48px;
-  height: 48px;
-  border: none;
+  bottom: 18px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--plata);
   border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1.3rem;
-  box-shadow: var(--sombra);
+  background: rgba(13, 24, 48, 0.88);
+  color: var(--hielo);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s;
 }
-.music-float.visible {
+.musica-flotante svg {
+  width: 20px;
+}
+.musica-flotante.visible {
   opacity: 1;
   pointer-events: auto;
 }
-.music-float.sonando {
-  animation: girar 4s linear infinite;
-}
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
+.musica-flotante.sonando svg {
+  animation: respirar 1.6s ease-in-out infinite;
 }
 
-/* ===== PALABRAS ===== */
-.ornamento {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--color-accent);
-  letter-spacing: 6px;
+/* ===== 4. DEDICATORIA ===== */
+.dedicatoria {
+  padding: 56px 32px;
+  background: linear-gradient(var(--noche), var(--hielo-2) 70%);
+  color: var(--tinta);
 }
-.section-palabras p {
-  font-style: italic;
+.dedicatoria p {
   font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.7;
 }
-.section-palabras small {
+.dedicatoria small {
   display: block;
   margin-top: 14px;
-  font-family: var(--font-title);
-  font-size: 0.85rem;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--noche-2);
 }
 
-/* ===== INFO ===== */
-.info-marco {
+/* ===== 5. PROCLAMA ===== */
+.proclama {
   position: relative;
-  padding: 36px 22px;
-  background: var(--color-card);
-  border: 1px solid var(--color-accent);
-  outline: 1px solid var(--color-accent);
-  outline-offset: -8px;
-  border-radius: 140px 140px 12px 12px;
-  box-shadow: var(--sombra);
+  padding: 44px 26px;
+  border: 1px solid var(--plata);
+  outline: 4px double var(--plata);
+  outline-offset: -12px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(22, 38, 74, 0.12);
 }
-.info-intro,
-.info-texto {
-  font-size: 1rem;
+.esquina {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--plata-oscura);
+  border-radius: 0 0 100% 0;
+  border-top: 0;
+  border-left: 0;
 }
-.info-marco h2 {
+.esquina-1 {
+  top: 18px;
+  left: 18px;
+  transform: rotate(180deg);
+}
+.esquina-2 {
+  top: 18px;
+  right: 18px;
+  transform: rotate(270deg);
+}
+.esquina-3 {
+  bottom: 18px;
+  right: 18px;
+}
+.esquina-4 {
+  bottom: 18px;
+  left: 18px;
+  transform: rotate(90deg);
+}
+.proclama-intro {
+  font-style: italic;
+  color: var(--plata-oscura);
+}
+.proclama h2 {
+  margin: 8px 0 4px;
+  font-family: var(--font-titulo);
+  font-size: 2.6rem;
+  letter-spacing: 0.08em;
+  color: var(--noche-2);
+}
+.proclama-nombre {
+  margin: 2px 0 18px;
+  font-family: var(--font-script);
   font-size: 3rem;
-  margin: 8px 0;
+  line-height: 1.1;
+  color: var(--noche);
 }
-.info-nombre {
-  font-family: var(--font-title);
-  font-size: 1.3rem;
-  color: var(--color-primary);
-  margin-bottom: 20px;
+.proclama-familia {
+  margin-top: 14px;
 }
-.info-content {
-  margin-bottom: 16px;
+.proclama-subtitulo {
+  font-family: var(--font-titulo);
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  color: var(--plata-oscura);
 }
-.info-content b {
-  font-family: var(--font-title);
-  font-weight: 400;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-.info-content ul {
-  list-style: none;
-}
-.date-box {
-  display: flex;
-  flex-direction: column;
+.proclama-fecha {
+  display: grid;
   gap: 2px;
-  margin-top: 24px;
-  padding: 16px;
-  border-top: 1px solid var(--color-accent);
-  border-bottom: 1px solid var(--color-accent);
-  font-family: var(--font-title);
-  letter-spacing: 2px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--plata);
+  font-family: var(--font-titulo);
+  letter-spacing: 0.2em;
 }
-.date-box strong {
+.proclama-fecha strong {
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--noche-2);
 }
 
-/* ===== TIMER ===== */
-.section-timer {
-  background: linear-gradient(180deg, var(--color-primary), #1d3157);
-  color: #fff;
+/* ===== 6. CUENTA REGRESIVA ===== */
+.cuenta {
+  background: var(--noche);
+  color: var(--hielo);
 }
-.section-timer h2 {
-  color: #fff;
+.cuenta h2 {
+  color: var(--hielo);
 }
-.timer-sub {
-  font-family: var(--font-title);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  color: var(--color-accent);
+.cuenta-sub {
+  margin-top: -10px;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--plata);
 }
-.date-time {
+.cuenta-esferas {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 10px;
+  max-width: 360px;
+  margin: 18px auto 0;
   list-style: none;
-  margin-top: 16px;
 }
-.date-time li {
-  border: 1px solid rgba(212, 180, 106, 0.6);
-  border-radius: 50%;
+.cuenta-esferas li {
+  display: grid;
+  place-content: center;
   aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  border: 1px solid var(--plata);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, var(--noche-2), var(--noche));
+  box-shadow: inset 0 0 0 4px rgba(195, 204, 216, 0.08);
 }
 .time_number {
-  font-family: var(--font-title);
-  font-size: 1.5rem;
+  font-family: var(--font-titulo);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 .time_txt {
-  font-size: 0.75rem;
-  opacity: 0.8;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plata);
 }
 
-/* ===== CALENDARIO ===== */
+/* ===== 7. CALENDARIO ===== */
 .calendario {
   max-width: 320px;
   margin: 0 auto;
-  padding: 18px;
-  background: var(--color-card);
-  border-radius: 16px;
-  box-shadow: var(--sombra);
+  padding: 18px 16px;
+  border: 1px solid var(--plata);
+  background: #fff;
 }
 .cal-mes {
-  font-family: var(--font-title);
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-  color: var(--color-primary);
+  font-family: var(--font-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--noche-2);
 }
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
-  font-size: 0.9rem;
+  margin-top: 10px;
 }
-.cal-grid .cal-dia-semana {
+.cal-grid span {
+  padding: 5px 0;
+}
+.cal-dia-semana {
+  font-family: var(--font-titulo);
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--plata-oscura);
 }
-.cal-grid .cal-evento {
-  border-radius: 50%;
-  background: var(--color-primary);
+.cal-evento {
+  position: relative;
   color: #fff;
-  animation: latido 2s ease-in-out infinite;
+  font-weight: 600;
 }
-.calendario-botones {
+.cal-evento::before {
+  content: "";
+  position: absolute;
+  inset: 0 6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--noche-2);
+  box-shadow: 0 0 0 3px var(--hielo);
+}
+.cal-grid {
+  isolation: isolate;
+}
+.botones {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 0 12px;
 }
-
-/* ===== UBICACIONES ===== */
-.section-place {
-  display: grid;
-  gap: 20px;
-}
-.place-card {
-  background: var(--color-card);
-  border: 1px solid var(--color-plata);
-  border-radius: 20px;
-  padding: 28px 20px;
-  box-shadow: var(--sombra);
-}
-.place-card h2 {
-  font-size: 2.2rem;
-}
-.place-icon {
-  display: block;
-  font-size: 2rem;
-}
-.place-btn,
-.rsvp-btn {
+.boton {
   display: inline-block;
-  margin-top: 16px;
-  padding: 12px 26px;
-  border: none;
-  border-radius: 30px;
-  background: var(--color-primary);
+  margin-top: 18px;
+  padding: 11px 24px;
+  border: 1px solid var(--noche-2);
+  border-radius: 999px;
+  background: var(--noche-2);
   color: #fff;
-  font-family: var(--font-title);
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font: inherit;
+  font-size: 1rem;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.3s, color 0.3s;
 }
-.btn-secundario {
+.boton:hover,
+.boton:focus-visible {
+  background: var(--noche);
+}
+.boton-claro {
   background: transparent;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
+  color: var(--noche-2);
 }
 
-/* ===== CRONOGRAMA ===== */
-.cronograma {
-  position: relative;
-  list-style: none;
-  max-width: 340px;
-  margin: 0 auto;
+/* ===== 8. RUTA DEL CARRUAJE ===== */
+.ruta {
+  background: var(--hielo);
 }
-.cronograma::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: var(--color-accent);
-}
-.cronograma li {
+.paradas {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  padding: 12px 0;
+  gap: 34px;
+  list-style: none;
 }
-.cronograma li::after {
-  content: "✦";
+/* Camino punteado que une las paradas */
+.paradas::before {
+  content: "";
   position: absolute;
-  top: 50%;
+  top: 40px;
+  bottom: 40px;
   left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--color-accent);
-  background: var(--color-bg);
-  line-height: 1;
+  border-left: 2px dashed var(--plata-oscura);
+  opacity: 0.6;
 }
-.cronograma .hora {
-  text-align: right;
-  font-family: var(--font-title);
-  color: var(--color-primary);
+.parada {
+  position: relative;
+  padding: 26px 20px 24px;
+  border-radius: 140px 140px 12px 12px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(22, 38, 74, 0.1);
 }
-.cronograma .actividad {
+.parada-icono,
+.detalle-icono {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--noche-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.parada h3 {
+  margin-top: 6px;
+  font-family: var(--font-titulo);
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  color: var(--noche-2);
+}
+.parada-hora {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--plata-oscura);
+}
+
+/* ===== 9. CARNET DE BAILE ===== */
+.carnet {
+  position: relative;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 40px 26px 30px;
+  border: 1px solid var(--plata);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--hielo), 0 16px 30px rgba(22, 38, 74, 0.12);
+  transform: rotate(-1.2deg);
+}
+.carnet-liston {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 18px;
+  height: 46px;
+  margin-left: -9px;
+  background: var(--hielo);
+  border: 1px solid var(--plata);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+.carnet h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  color: var(--noche-2);
+}
+.carnet ul {
+  list-style: none;
   text-align: left;
 }
-
-/* ===== GALERÍA ===== */
-.section-slider {
-  padding: 0;
-}
-.slider-photo {
-  overflow: hidden;
-  transition: height 0.5s;
-}
-.slider-track {
+.carnet li {
   display: flex;
-  align-items: flex-start;
-  transition: transform 0.8s ease;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
 }
-.slider-track .img {
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
+.carnet-hora {
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  color: var(--noche-2);
 }
-
-/* ===== INFO ADICIONAL ===== */
-.info-block h2 {
-  font-size: 2.2rem;
-}
-.info-separator {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 70%;
-  margin: 28px auto;
-  color: var(--color-accent);
-}
-.info-separator::before,
-.info-separator::after {
-  content: "";
+.carnet-puntos {
   flex: 1;
-  height: 1px;
-  background: var(--color-accent);
+  border-bottom: 1px dotted var(--plata-oscura);
 }
 
-/* ===== INSTAGRAM ===== */
-.social-card {
-  padding: 32px 20px;
-  background: var(--color-card);
-  border-radius: 20px;
-  box-shadow: var(--sombra);
+/* ===== 10. GALERÍA ===== */
+.galeria {
+  padding: 30px 24px 64px;
 }
-.social-icon svg {
-  width: 44px;
-  height: 44px;
-  color: var(--color-accent);
+.galeria-marco {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 200px 200px 10px 10px;
+  border: 6px solid #fff;
+  outline: 1px solid var(--plata);
+  outline-offset: 6px;
+  box-shadow: 0 20px 40px rgba(22, 38, 74, 0.2);
 }
-.instagram-user {
-  margin-top: 12px;
-  font-family: var(--font-title);
-  font-size: 1.2rem;
-  color: var(--color-primary);
+.galeria-marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s ease;
 }
-.instagram-hashtag {
-  color: var(--color-accent);
+.galeria-marco img.activa {
+  opacity: 1;
 }
 
-/* ===== RSVP ===== */
-.section-message > b {
-  display: block;
+/* ===== 11. DETALLES E INSTAGRAM ===== */
+.detalles {
+  display: grid;
+  gap: 40px;
+  background: #fff;
+}
+.detalle h2,
+.instagram h2 {
+  margin: 6px 0 8px;
+  font-family: var(--font-titulo);
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--noche-2);
+}
+.instagram {
+  background: var(--hielo-2);
+}
+.instagram-usuario {
+  margin-top: 8px;
+  font-family: var(--font-titulo);
+  letter-spacing: 0.08em;
+  color: var(--noche-2);
+}
+
+/* ===== PASE ===== */
+.pase {
+  max-width: 330px;
+  margin: 0 auto 40px;
+  padding: 26px 22px;
+  border: 1px solid var(--plata);
+  outline: 3px double var(--plata);
+  outline-offset: -9px;
+  background: #fff;
+  text-align: center;
+}
+.pase-titulo {
+  font-family: var(--font-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  color: var(--noche-2);
+}
+.pase-reservado {
+  margin-top: 6px;
+  font-style: italic;
+  color: var(--plata-oscura);
+}
+.pase:not([data-estado="listo"]) .pase-reservado {
+  display: none;
+}
+.pase-nombre {
   font-family: var(--font-script);
-  font-size: 2.2rem;
-  font-weight: 400;
-  color: var(--color-primary);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--noche);
+}
+
+/* ===== 13. CONFIRMACIÓN ===== */
+.confirmar {
+  background: var(--noche);
+  color: var(--hielo);
+}
+.confirmar-frase {
+  font-style: italic;
+  color: var(--plata);
+}
+.confirmar h2 {
+  margin: 6px 0 22px;
+  font-family: var(--font-script);
+  font-size: 3rem;
+  letter-spacing: 0;
+  color: #fff;
 }
 .rsvp-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 24px 20px;
-  background: var(--color-card);
-  border-radius: 20px;
-  box-shadow: var(--sombra);
+  display: grid;
+  gap: 14px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 26px 22px;
+  border: 1px solid rgba(195, 204, 216, 0.4);
+  border-radius: 12px;
+  background: var(--noche-2);
+  text-align: left;
 }
-.rsvp-form input,
-.rsvp-form textarea,
-.rsvp-form .rsvp-btn {
-  width: 100%;
-  font: inherit;
+.rsvp-titulo {
+  font-family: var(--font-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-align: center;
 }
-.rsvp-form .rsvp-btn {
-  font-family: var(--font-title);
-  font-size: 0.8rem;
+.rsvp-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+  color: var(--plata);
 }
 .rsvp-form input,
 .rsvp-form textarea {
-  padding: 12px;
-  border: 1px solid var(--color-plata);
-  border-radius: 10px;
-  background: var(--color-bg);
+  padding: 10px 12px;
+  border: 1px solid rgba(195, 204, 216, 0.5);
+  border-radius: 8px;
+  background: rgba(13, 24, 48, 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+}
+.rsvp-form .boton {
+  justify-self: center;
+  margin-top: 6px;
+  border-color: var(--hielo);
+  background: var(--hielo);
+  color: var(--noche);
 }
 
-/* ===== FOOTER ===== */
-footer {
-  padding: 24px 20px;
-  text-align: center;
-  font-size: 0.85rem;
-  background: var(--color-primary);
-  color: #fff;
+/* Pie de Mirai: el resto está en pie-mirai.css */
+.pie-mirai {
+  padding-bottom: 80px;
+  background: var(--noche);
+  color: var(--plata);
+  border-top: 1px solid rgba(195, 204, 216, 0.2);
+  --pie-titulo: var(--font-script);
+  --pie-acento: var(--hielo);
 }
-footer a {
-  color: var(--color-accent);
+.pie-mirai .pie-frase {
+  font-size: 28px;
+}
+
+/* Reducir movimiento: todo aparece sin animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .apertura-instruccion,
+  .musica-flotante.sonando svg,
+  .destello {
+    animation: none;
+  }
+  .aguja,
+  .reloj,
+  .galeria-marco img {
+    transition: none;
+  }
 }

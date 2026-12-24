@@ -1,63 +1,63 @@
 {
-  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"instagram\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio la usan la cuenta regresiva y el calendario.",
+  "_instrucciones": "Aquí se cambian TODOS los textos, fotos, links y datos de la invitación. Para ocultar una sección pon su clave en false (ejemplo: \"instagram\": false). Los textos aceptan <br> para saltos de línea. La fecha de evento.inicio (AAAA-MM-DDTHH:MM) la usan la cuenta regresiva y el calendario. En ubicaciones, icono puede ser \"iglesia\" o \"palacio\". El pase de boletos solo aparece cuando el link trae ?id=CODIGO.",
   "pagina": {
-    "titulo": "Modelo Cenicienta"
+    "titulo": "Mis XV · Camila · Antes de la medianoche"
   },
   "evento": {
-    "inicio": "2027-05-01T18:00",
+    "inicio": "2027-06-19T18:00",
     "duracionHoras": 7,
-    "tituloCalendario": "Mis XV años",
-    "lugarCalendario": "Nombre del salón"
+    "tituloCalendario": "XV años de Camila",
+    "lugarCalendario": "Hacienda Santa Clara, Camino Real 300"
   },
   "sobre": {
     "frase": "Había una vez…",
     "sello": "XV",
-    "tooltip": "Da click",
-    "instruccion": "Toca el sello para abrir",
-    "botonAria": "Abrir invitación"
+    "instruccion": "Toca el reloj",
+    "botonAria": "Abrir la invitación"
   },
   "portada": {
-    "foto": "./assets/img/portada.svg",
-    "fotoAlt": "Foto principal",
+    "foto": "./assets/img/portada.webp",
+    "fotoAlt": "Camila con su vestido azul de XV años",
     "evento": "Mis XV años",
-    "nombre": "Nombre",
-    "frase": "Un sueño hecho realidad"
+    "nombre": "Camila",
+    "frase": "Mi cuento empieza esta noche"
   },
   "musica": {
+    "antetitulo": "El vals de la noche",
     "archivo": "./assets/music/cancion.mp3",
-    "cancion": "A Dream Is a Wish Your Heart Makes",
-    "artista": "Cenicienta",
-    "botonAria": "Reproducir música",
-    "botonFlotanteAria": "Pausar o reproducir música"
+    "cancion": "El Danubio azul",
+    "artista": "Johann Strauss II · grabación libre de Musopen",
+    "botonAria": "Reproducir o pausar el vals",
+    "botonFlotanteAria": "Pausar o reproducir la música"
   },
   "dedicatoria": {
-    "texto": "Hija, desde el día en que llegaste a nuestras vidas supimos que eras un sueño cumplido. Hoy, al llegar a tus quince años, deseamos que nunca dejes de creer en la magia y en la bondad de tu corazón.",
-    "firma": "— Con amor, tus papás"
+    "texto": "Camila, desde que llegaste supimos que la vida iba a ser más bonita. Hoy cumples quince años y te deseamos que nunca dejes de soñar, que seas valiente y que tu corazón siga siendo así de bueno.",
+    "firma": "Tus papás"
   },
   "invitacion": {
-    "intro": "Por decreto del Reino, queda usted cordialmente invitado al",
+    "intro": "Con la bendición de Dios y el cariño de mi familia, te invito al",
     "titulo": "Baile Real",
-    "texto": "en honor a los XV años de",
-    "nombreCompleto": "Nombre completo",
+    "texto": "para celebrar los XV años de",
+    "nombreCompleto": "Camila Ortega Ruiz",
     "familia": [
       {
         "titulo": "Mis papás",
         "nombres": [
-          "Nombre mamá",
-          "Nombre papá"
+          "Mariana Ruiz",
+          "Ricardo Ortega"
         ]
       },
       {
         "titulo": "Mis padrinos",
         "nombres": [
-          "Nombre padrino",
-          "Nombre madrina"
+          "Sofía Ortega",
+          "Daniel Méndez"
         ]
       }
     ],
     "fecha": {
       "dia": "SÁBADO",
-      "fecha": "01 · MAY · 2027",
+      "fecha": "19 · JUN · 2027",
       "hora": "18:00 hrs"
     }
   },
@@ -70,52 +70,53 @@
     "segundos": "Seg"
   },
   "calendario": {
-    "titulo": "Reserva la fecha",
+    "titulo": "Guarda la fecha",
     "botonGoogle": "Google Calendar",
     "botonIcs": "Apple / Outlook"
   },
   "ubicaciones": {
+    "titulo": "La ruta del carruaje",
     "lugares": [
       {
-        "icono": "⛪",
-        "titulo": "Ceremonia",
-        "hora": "18:00 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
+        "icono": "iglesia",
+        "titulo": "Misa",
+        "hora": "6:00 de la tarde",
+        "lugar": "Parroquia de Nuestra Señora del Carmen, Av. Juárez 85",
+        "mapa": "https://maps.google.com/?q=Parroquia+del+Carmen",
         "boton": "Ver ubicación"
       },
       {
-        "icono": "🏰",
+        "icono": "palacio",
         "titulo": "Recepción",
-        "hora": "19:30 hrs",
-        "lugar": "Nombre y dirección del lugar",
-        "mapa": "#",
+        "hora": "8:00 de la noche",
+        "lugar": "Hacienda Santa Clara, Camino Real 300",
+        "mapa": "https://maps.google.com/?q=Hacienda+Santa+Clara",
         "boton": "Ver ubicación"
       }
     ]
   },
   "cronograma": {
-    "titulo": "Cronograma",
+    "titulo": "Carnet de baile",
     "actividades": [
       {
         "hora": "18:00",
-        "actividad": "Ceremonia"
+        "actividad": "Misa"
       },
       {
-        "hora": "19:30",
-        "actividad": "Llegada al palacio"
+        "hora": "20:00",
+        "actividad": "Llegada a la hacienda"
       },
       {
-        "hora": "20:30",
+        "hora": "21:00",
         "actividad": "Cena"
       },
       {
-        "hora": "21:30",
-        "actividad": "Vals"
+        "hora": "22:00",
+        "actividad": "Vals con papá"
       },
       {
-        "hora": "22:00",
-        "actividad": "Baile"
+        "hora": "22:30",
+        "actividad": "¡A bailar!"
       },
       {
         "hora": "00:00",
@@ -126,57 +127,69 @@
   "galeria": {
     "fotos": [
       {
-        "foto": "./assets/img/foto1.svg",
-        "alt": "Foto 1"
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Camila con su vestido de XV"
       },
       {
-        "foto": "./assets/img/foto2.svg",
-        "alt": "Foto 2"
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Camila con su vestido de XV"
       },
       {
-        "foto": "./assets/img/foto3.svg",
-        "alt": "Foto 3"
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Camila con su vestido de XV"
+      },
+      {
+        "foto": "./assets/img/foto4.webp",
+        "alt": "Camila con su vestido de XV"
       }
     ]
   },
   "vestimenta": {
-    "icono": "👗",
     "titulo": "Vestimenta",
-    "texto": "Formal. Con cariño te pedimos reservar el color azul cielo para la quinceañera."
+    "texto": "Formal. Con cariño te pedimos dejar el azul cielo para la quinceañera."
   },
   "regalos": {
-    "icono": "🎁",
-    "titulo": "Mesa de regalos",
-    "texto": "Tu presencia es el regalo más valioso. Si deseas tener un detalle, habrá lluvia de sobres."
+    "titulo": "Regalos",
+    "texto": "Tu presencia es el mejor regalo. Si quieres tener un detalle conmigo, habrá lluvia de sobres."
   },
   "instagram": {
     "titulo": "Captura el momento",
-    "texto": "Que ningún instante de este cuento se pierda. Comparte tus fotos y etiqueta a la quinceañera.",
-    "usuario": "@usuario",
-    "hashtag": "#MisXV",
-    "link": "#",
+    "texto": "Que no se pierda ningún momento de esta noche. Sube tus fotos y etiquétame.",
+    "usuario": "@camila.xv",
+    "hashtag": "#ElBaileDeCamila",
+    "link": "https://www.instagram.com/",
     "boton": "Etiquetar en Instagram"
   },
   "confirmacion": {
     "frase": "Los sueños se cumplen cuando se comparten",
-    "destacado": "¡Te esperamos en el baile!",
+    "destacado": "¿Vienes al baile?",
     "titulo": "Confirma tu asistencia",
-    "whatsapp": "",
+    "whatsapp": "525500000000",
     "campoNombre": "Nombre completo",
     "campoAsistentes": "Número de asistentes",
     "campoMensaje": "Mensaje para la quinceañera (opcional)",
     "boton": "Confirmar por WhatsApp",
     "mensajeWhatsapp": {
-      "saludo": "¡Hola! Confirmo mi asistencia a mis XV años.",
+      "saludo": "¡Hola! Confirmo mi asistencia a los XV años de Camila.",
       "nombre": "Nombre",
       "asistentes": "Número de asistentes",
       "mensaje": "Mensaje"
     }
   },
   "footer": {
-    "texto": "Diseñado por",
-    "marca": "Mirai",
-    "link": "https://www.facebook.com/profile.php?id=61568997140138",
-    "anio": "@2026"
+    "texto": "Invitación diseñada por",
+    "marca": "Mirai Contenido Digital",
+    "frase": "El futuro conecta.",
+    "whatsapp": "https://wa.me/525582932796?text=%C2%A1Hola%2C%20Mirai!%20Vi%20una%20invitaci%C3%B3n%20del%20modelo%20Cenicienta%20y%20me%20gustar%C3%ADa%20una%20as%C3%AD.",
+    "whatsappTexto": "Quiero una invitación así",
+    "instagram": "https://www.instagram.com/mirai.cdigital/",
+    "facebook": "https://www.facebook.com/profile.php?id=61568997140138",
+    "tiktok": "https://www.tiktok.com/@mirai_contenidodigital",
+    "anio": "© 2026"
+  },
+  "boletos": {
+    "evento": "DEMO",
+    "titulo": "Pase al Baile Real",
+    "reservado": "Reservado para"
   }
 }

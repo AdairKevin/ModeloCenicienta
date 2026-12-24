@@ -1,13 +1,14 @@
-/* Tablets y escritorio: la invitación se mantiene como columna centrada */
+/* Tablets y escritorio: la invitación queda como columna centrada sobre la noche */
 @media (min-width: 768px) {
   body {
-    background: linear-gradient(160deg, var(--color-secondary), var(--color-primary));
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(214, 230, 243, 0.12), transparent 60%),
+      var(--noche);
   }
   .content {
-    box-shadow: 0 0 50px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
   }
-  .envelope {
-    width: 400px;
-    height: 260px;
+  .reloj {
+    width: 340px;
   }
 }
