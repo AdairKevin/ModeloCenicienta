@@ -106,6 +106,37 @@
       { "hora": "00:00", "actividad": "Las doce campanadas" }
     ]
   },
+  "medianoche": {
+    "etiqueta": "Doce campanadas",
+    "titulo": "A medianoche no se acaba",
+    "texto": "Esta vez nadie sale corriendo: el vals sigue hasta la una.",
+    "boton": "Toca el reloj",
+    "campanadas": [
+      "¡Tan! La carroza espera, sin prisa.",
+      "¡Tan! La zapatilla se queda en su pie.",
+      "¡Tan! La orquesta pide otra pieza.",
+      "¡Tan! Todavía queda pastel.",
+      "¡Tan! Un baile más contigo."
+    ]
+  },
+  "critica": {
+    "etiqueta": "La crítica opina",
+    "titulo": "Lo que se dice de la gala",
+    "resenas": [
+      {
+        "texto": "Llevo quince años esperando este estreno.",
+        "firma": "Mamá, La Gaceta de la Casa"
+      },
+      {
+        "texto": "Lloré desde el primer acto. Volvería a verla.",
+        "firma": "La abuela, Diario del Barrio"
+      },
+      {
+        "texto": "El vals del año. Y no lo digo porque lo baile yo.",
+        "firma": "Papá, corresponsal de pista"
+      }
+    ]
+  },
   "galeria": {
     "etiqueta": "Ensayo fotográfico",
     "pista": "Toca una foto para verla a color",
